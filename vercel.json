@@ -1,7 +1,19 @@
 {
-  "buildCommand": "npm run build",
+  "installCommand": "",
+  "buildCommand": "mkdir -p dist/web && unzip -oq ayla-collective-deploy-6806dbc.zip -d dist/web && test -s dist/web/index.html",
   "outputDirectory": "dist/web",
   "framework": null,
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
 }
