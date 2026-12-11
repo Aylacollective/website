@@ -1,6 +1,6 @@
 {
   "installCommand": "",
-  "buildCommand": "set -e; zip=ayla-collective-deploy-6806dbc.zip; out=dist/web; version=$(sha256sum \"$zip\" | cut -c1-16); test ${#version} -eq 16; rm -rf \"$out\"; mkdir -p \"$out\"; unzip -oq \"$zip\" -d \"$out\"; test -s \"$out/index.html\"; mv \"$out/assets\" \"$out/assets-original\"; mkdir \"$out/assets\"; mv \"$out/assets-original\" \"$out/assets/$version\"; find \"$out\" -maxdepth 1 -name '*.html' -exec sed -i \"s|assets/|assets/$version/|g\" {} +",
+   "buildCommand": "z=ayla-collective-deploy-6806dbc.zip; v=$(sha256sum \"$z\" | cut -c1-16); mkdir -p dist/web && unzip -oq \"$z\" -d dist/web && cd dist/web && mv assets a && mkdir assets && mv a \"assets/$v\" && sed -i \"s|assets/|assets/$v/|g\" *.html",
   "outputDirectory": "dist/web",
   "framework": null,
   "cleanUrls": true,
